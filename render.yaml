@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: voyager-travel-planner
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DB_PATH
+        value: /opt/render/project/src/voyager.db
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SSL
+        value: "false"
+      - key: FROM_NAME
+        value: Voyager Travel
+      # Set these in Render Dashboard → Environment (keep secret):
+      # SMTP_USER   → your-gmail@gmail.com
+      # SMTP_PASS   → your 16-char Gmail App Password
+      # SMTP_FROM   → your-gmail@gmail.com
+    disk:
+      name: voyager-db
+      mountPath: /opt/render/project/src
+      sizeGB: 1
